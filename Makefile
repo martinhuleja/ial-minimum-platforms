@@ -2,7 +2,7 @@
 # Author:  Martin Huleja (xhulejm00), FIT VUT
 # Project: IAL - Minimum Platforms Problem
 
-.PHONY: help all debug clean format-check format docs clean-docs distclean zip clean-all
+.PHONY: help all debug test clean format-check format docs clean-docs distclean zip clean-all
 
 .DEFAULT_GOAL := all
 
@@ -17,7 +17,8 @@ help:
 	  'Targets:' \
 	  '  help          Show this help message' \
 	  '  all           Build the C executable (default)' \
-	  '  clean         Remove the C executable' \
+		'  test          Run tests' \
+	  '  clean         Remove the executables' \
 	  '  format-check  Check C source and header formatting' \
 	  '  format        Format C sources and headers in place' \
 	  '  docs          Build the LaTeX documentation as PDF' \
@@ -54,8 +55,19 @@ $(TARGET): $(SRC_FILES) $(HEADER_FILES) Makefile
 debug: $(SRC_FILES) $(HEADER_FILES) Makefile
 	$(CC) $(DEBUG_FLAGS) $(SRC_FILES) -o $(TARGET)
 
+# ----- TESTS -----
+TEST_PATH = tests
+TEST_FILES = $(wildcard $(TEST_PATH)/*.c)
+MODULE_FILES = $(filter-out $(SRC_PATH)/main.c, $(SRC_FILES))
+TEST_TARGET = run-tests
+TEST_FLAGS ?=
+
+test: $(MODULE_FILES) $(TEST_FILES) $(HEADER_FILES) Makefile
+	$(CC) $(BASE_CFLAGS) -I$(SRC_PATH) $(MODULE_FILES) $(TEST_FILES) -o $(TEST_TARGET)
+	./$(TEST_TARGET) $(TEST_FLAGS)
+
 clean:
-	rm -f $(TARGET)
+	rm -f $(TARGET) $(TEST_TARGET)
 
 # ===================================================================
 # ========================== CLANG FORMAT ===========================
@@ -63,7 +75,7 @@ clean:
 
 FORMAT = clang-format
 FORMAT_CHECK_FLAGS = --dry-run -Werror
-SRC_FORMAT_FILES = $(wildcard $(SRC_PATH)/*.c $(SRC_PATH)/*.h)
+SRC_FORMAT_FILES = $(wildcard $(SRC_PATH)/*.c $(SRC_PATH)/*.h $(TEST_PATH)/*.c)
 
 # Checks formatting of source files
 format-check:
