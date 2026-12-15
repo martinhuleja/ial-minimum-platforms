@@ -5,8 +5,6 @@
  */
 
 #include "optimized-solution.h"
-#include "minimum-platforms.h"
-#include <stdlib.h>
 
 int median_of_three(int x, int y, int z) {
   if ((y <= x && x <= z) || (y >= x && x >= z)) {
@@ -18,7 +16,7 @@ int median_of_three(int x, int y, int z) {
   return z;
 } // median_of_three()
 
-void partition (int *array, Index *idx) {
+void partition(int *array, Index *idx) {
   int pseudo_median = median_of_three(array[idx->i], array[(idx->i + idx->j) / 2], array[idx->j]);
 
   do {
@@ -56,6 +54,25 @@ unsigned optimized_solution(Trains *trains) {
     quick_sort(trains->arrival, 0, (int)trains->count - 1);
     quick_sort(trains->departure, 0, (int)trains->count - 1);
   }
+
+  unsigned arrival_idx = 0;
+  unsigned departure_idx = 0;
+  unsigned platforms_needed = 0;
+  unsigned current_platforms_count = 0;
+
+  while (arrival_idx < trains->count) {
+    if (trains->arrival[arrival_idx] <= trains->departure[departure_idx]) {
+      if (++current_platforms_count > platforms_needed) {
+        platforms_needed++;
+      }
+      arrival_idx++;
+    } else { // arrival[i] > departure[j]
+      current_platforms_count--;
+      departure_idx++;
+    }
+  } // while
+
+  return platforms_needed;
 } // optimized_solution()
 
 /* End of file optimized-solution.c */

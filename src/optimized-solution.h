@@ -32,7 +32,7 @@ int median_of_three(int x, int y, int z);
  * @param array Array of integers to divide
  * @param idx Struct Index to read and save indexes
  */
-void partition (int *array, Index *idx);
+void partition(int *array, Index *idx);
 
 /**
  * @brief Sorts an ARRAY in O(n log n)
@@ -45,6 +45,10 @@ void quick_sort(int *array, int left, int right);
 
 /**
  * @brief  Solves Minimum platforms problem in O(n log n)
+ *
+ * Sorts ARRIVAL and DEPARTURE arrays using Quick sort.
+ * Counts number of trains in a station.
+ * Iterates through arrays in O(n).
  *
  * @param  trains Trains arrivals and departures
  * @return Number of needed platforms

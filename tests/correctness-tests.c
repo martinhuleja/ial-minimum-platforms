@@ -121,6 +121,7 @@ int main(int argc, char **argv) {
 
   // Exucute testing
   run_suite("Brute Force Solution", brute_force_solution, tests, count, detailed);
+  run_suite("Optimized Solution", optimized_solution, tests, count, detailed);
   if (!detailed) {
     printf("For details about test cases, use 'make test TEST_FLAGS=--detailed'.\n");
   }

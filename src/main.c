@@ -14,6 +14,7 @@
 
 int main() {
   const Solver brute_force = {"Brute force solution", brute_force_solution, "output/brute-force-solution.csv"};
+  const Solver optimized = {"Optimized solution", optimized_solution, "output/optimized-solution.csv"};
 
   const unsigned trains_count[] = {500, 1000, 2500, 5000, 10000, 20000, 30000, 40000, 50000, 100000};
   const unsigned cases_count = sizeof(trains_count) / sizeof(trains_count[0]);
@@ -30,6 +31,10 @@ int main() {
     trains->count = trains_count[i];
 
     int result = measure_and_log_time(&brute_force, trains, &platforms_needed_out);
+    if (result != EXIT_FAILURE) {
+      result = measure_and_log_time(&optimized, trains, &platforms_needed_out);
+    }
+
     if (result == EXIT_FAILURE) {
       exit_code = EXIT_FAILURE;
       break;
