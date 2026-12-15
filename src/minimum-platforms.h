@@ -25,6 +25,12 @@ Trains *trains_init(unsigned count);
  */
 void free_trains(Trains *trains);
 
+/**
+ * @brief Generates arrivals and departures for TRAINS
+ * @param trains Initialized struct Trains for trains data
+ */
+void generate_trains_data(Trains *trains);
+
 #endif // MINIMUM_PLATFORMS_H
 
 /* End of file minimum-platforms.h */

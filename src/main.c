@@ -19,6 +19,7 @@ int main() {
   if (trains == NULL) {
     return EXIT_FAILURE;
   }
+  generate_trains_data(trains);
 
   free_trains(trains);
   return EXIT_SUCCESS;
