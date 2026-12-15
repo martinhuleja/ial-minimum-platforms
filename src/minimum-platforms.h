@@ -48,6 +48,15 @@ void free_trains(Trains *trains);
 void generate_trains_data(Trains *trains);
 
 /**
+ * @brief Compare function used in qsort
+ *
+ * @param a First number
+ * @param b Second number
+ * @return 1 if a > b, 0 if a == b, -1 if a < b
+ */
+int compare_doubles(const void *a, const void *b);
+
+/**
  * @brief Measures CPU time spend by SOLVER and logs it to output file
  *
  * @param solver Details about solver function to use

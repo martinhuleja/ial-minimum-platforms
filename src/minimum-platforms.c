@@ -80,13 +80,19 @@ void generate_trains_data(Trains *trains) {
   }
 } // generate_trains_data()
 
+int compare_doubles(const void *a, const void *b) {
+  double da = *(const double *)a;
+  double db = *(const double *)b;
+  return (da > db) - (da < db);
+} // compare_doubles()
+
 int measure_and_log_time(const Solver *solver, Trains *trains, int repetitions, unsigned *platforms_needed_out) {
   int arrival_copy[trains->count];
   int departure_copy[trains->count];
   memcpy(arrival_copy, trains->arrival, trains->count * sizeof(int));
   memcpy(departure_copy, trains->departure, trains->count * sizeof(int));
 
-  double cpu_seconds;
+  double cpu_seconds_measured[repetitions];
   for (int i = 0; i < repetitions; i++) {
     clock_t start = clock();
     unsigned platforms_needed = solver->function(trains);
@@ -98,9 +104,22 @@ int measure_and_log_time(const Solver *solver, Trains *trains, int repetitions, 
       return EXIT_FAILURE;
     }
 
-    cpu_seconds = (double)(end - start) / CLOCKS_PER_SEC;
+    cpu_seconds_measured[i] = (double)(end - start) / CLOCKS_PER_SEC;
     memcpy(trains->arrival, arrival_copy, trains->count * sizeof(int));
     memcpy(trains->departure, departure_copy, trains->count * sizeof(int));
+  }
+
+  double cpu_seconds;
+  if (repetitions == 1) {
+    cpu_seconds = cpu_seconds_measured[0];
+  } else {
+    qsort(cpu_seconds_measured, (size_t)repetitions, sizeof(double), compare_doubles);
+
+    if (repetitions % 2 == 0) {
+      cpu_seconds = (cpu_seconds_measured[(repetitions / 2) - 1] + cpu_seconds_measured[repetitions / 2]) / 2.0;
+    } else {
+      cpu_seconds = cpu_seconds_measured[repetitions / 2];
+    }
   }
 
   FILE *output = fopen(solver->output_path, "a");
