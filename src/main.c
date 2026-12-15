@@ -9,7 +9,7 @@
 
 #include "brute-force-solution.h"
 #include "minimum-platforms.h"
-#include "optimalized-solution.h"
+#include "optimized-solution.h"
 #include <stdlib.h>
 
 int main() {

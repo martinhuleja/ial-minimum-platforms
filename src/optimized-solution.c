@@ -1,15 +1,15 @@
 /**
- * @file   optimalized-solution.c
+ * @file   optimized-solution.c
  * @author Martin Huleja (xhulejm00), FIT VUT
  * @note   IAL - Minimum Platforms Problem
  *
  * @brief  {{BRIEF}}
  */
 
-#include "optimalized-solution.h"
+#include "optimized-solution.h"
 
 int main() {
   return 0;
 }
 
-/* End of file optimalized-solution.c */
+/* End of file optimized-solution.c */

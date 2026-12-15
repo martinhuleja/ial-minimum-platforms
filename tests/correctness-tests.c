@@ -7,7 +7,7 @@
  */
 
 #include "brute-force-solution.h"
-#include "optimalized-solution.h"
+#include "optimized-solution.h"
 #include "minimum-platforms.h"
 #include <stdbool.h>
 #include <stdio.h>
