@@ -8,8 +8,8 @@
 
 #include "brute-force-solution.h"
 #include "minimum-platforms.h"
-#include <stdlib.h>
 #include <stdio.h>
+#include <stdlib.h>
 
 int main() {
   const Solver brute_force = {"Brute force solution", brute_force_solution, "output/brute-force-solution.csv"};
@@ -56,7 +56,7 @@ int main() {
     }
     fprintf(output, "}, %u}, ", trains->count);
 
-    int result = measure_and_log_time(&brute_force, trains, &platforms_needed_out);
+    int result = measure_and_log_time(&brute_force, trains, 1, &platforms_needed_out);
     if (result == EXIT_FAILURE) {
       exit_code = EXIT_FAILURE;
       break;
