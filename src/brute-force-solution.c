@@ -5,9 +5,6 @@
  */
 
 #include "brute-force-solution.h"
-#include "minimum-platforms.h"
-#include <stdio.h>
-#include <time.h>
 
 unsigned brute_force_solution(Trains *trains) {
   unsigned platforms_needed = 0;
