@@ -40,6 +40,7 @@ SRC_PATH = src
 SRC_FILES = $(wildcard $(SRC_PATH)/*.c)
 HEADER_FILES = $(wildcard $(SRC_PATH)/*.h)
 TARGET = minimum-platforms
+TARGET_FLAGS ?=
 
 # Compiles the target binary
 all: $(TARGET)
@@ -69,9 +70,11 @@ test-cases: $(MODULE_FILES) tests/generate-test-cases.c $(HEADER_FILES) Makefile
 	./$(TEST_CASES_TARGET)
 
 graph:
-	mkdir -p $(OUTPUT_FOLDER)
 	make all
-	./$(TARGET)
+	rm -rf $(OUTPUT_FOLDER)
+	mkdir -p $(OUTPUT_FOLDER)
+	./$(TARGET) $(TARGET_FLAGS)
+	./$(TARGET) $(TARGET_FLAGS) --sorted
 
 clean:
 	rm -f $(TARGET) $(TEST_TARGET) $(TEST_CASES_TARGET)

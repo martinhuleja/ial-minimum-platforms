@@ -7,6 +7,8 @@
 #ifndef MINIMUM_PLATFORMS_H
 #define MINIMUM_PLATFORMS_H
 
+#include <stdbool.h>
+
 typedef struct {
   int *arrival;
   int *departure;
@@ -20,6 +22,16 @@ typedef struct {
   solver_fn function;
   const char *output_path;
 } Solver;
+
+/**
+ * @brief Parses input
+ *
+ * @param argc Number of params
+ * @param argv Arguments value
+ * @param sorted Flag showing data should be sorted
+ * @return Number of repetetions
+ */
+int parse_input(int argc, char **argv, bool *sorted);
 
 /**
  * @brief Convert string to integer

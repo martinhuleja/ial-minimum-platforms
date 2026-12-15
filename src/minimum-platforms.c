@@ -7,10 +7,38 @@
 #include "minimum-platforms.h"
 #include <errno.h>
 #include <limits.h>
+#include <stdbool.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 #include <time.h>
+
+int parse_input(int argc, char **argv, bool *sorted) {
+  int repetitions = 1;
+  if (argc == 1) {
+    return repetitions;
+  }
+
+  *sorted = false;
+  bool repetitions_set = false;
+
+  for (int i = 1; i < argc; i++) {
+    if (strcmp(argv[i], "--sorted") == 0) {
+      *sorted = true;
+    } else if (!repetitions_set) {
+      repetitions = convert_string_to_int(argv[i]);
+
+      if (repetitions == -1) {
+        return -1;
+      }
+      repetitions_set = true;
+    } else {
+      fprintf(stderr, "Invalid arguments. Usage: %s [N] [--sorted]\n", argv[0]);
+      return -1;
+    }
+  }
+  return repetitions;
+} // parse_input()
 
 int convert_string_to_int(char *input) {
   if (input == NULL || *input == '\0') {
@@ -22,13 +50,13 @@ int convert_string_to_int(char *input) {
   long val = strtol(input, &endptr, 10);
 
   if (endptr == input || *endptr != '\0' || errno == ERANGE || val < INT_MIN || val > INT_MAX || val <= 0) {
-    fprintf(stderr, "Invalid input. Use './minimum-platforms' for 1 repetetion or "
-                    "'./minimum-platforms N' for N repetetion in measurement.\n");
+    fprintf(stderr, "Invalid input. Use './minimum-platforms' for 1 repetition, "
+                    "'./minimum-platforms N' for N repetitions (optionally '--sorted' for sorted data).\n");
     return -1;
   }
 
   return (int)val;
-}
+} // convert_string_to_int()
 
 Trains *trains_init(unsigned count) {
   if (count <= 0) {
