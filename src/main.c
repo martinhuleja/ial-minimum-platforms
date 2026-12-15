@@ -3,7 +3,8 @@
  * @author Martin Huleja (xhulejm00), FIT VUT
  * @note   IAL - Minimum Platforms Problem
  *
- * @brief  {{BRIEF}}
+ * Handles whole program flow from generating trains data, measuring time of both algorithms
+ * to saving measured time to output file (used to generate a graph).
  */
 
 #include "brute-force-solution.h"
@@ -12,6 +13,8 @@
 #include <stdlib.h>
 
 int main() {
+  const Solver brute_force = {"Brute force solution", brute_force_solution, "output/brute-force-solution.csv"};
+
   const unsigned trains_count[] = {500, 1000, 2500, 5000, 10000, 20000, 30000, 40000, 50000, 100000};
   const unsigned cases_count = sizeof(trains_count) / sizeof(trains_count[0]);
 
@@ -21,8 +24,19 @@ int main() {
   }
   generate_trains_data(trains);
 
+  int exit_code = EXIT_SUCCESS;
+  for (unsigned i = 0; i < cases_count; i++) {
+    trains->count = trains_count[i];
+
+    int result = measure_and_log_time(&brute_force, trains);
+    if (result == EXIT_FAILURE) {
+      exit_code = EXIT_FAILURE;
+      break;
+    }
+  } // for
+
   free_trains(trains);
-  return EXIT_SUCCESS;
+  return exit_code;
 } // main()
 
 /* End of file main.c */

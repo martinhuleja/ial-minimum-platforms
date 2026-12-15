@@ -2,7 +2,7 @@
 # Author:  Martin Huleja (xhulejm00), FIT VUT
 # Project: IAL - Minimum Platforms Problem
 
-.PHONY: help all debug test clean format-check format docs clean-docs distclean zip clean-all
+.PHONY: help all debug test graph clean format-check format docs clean-docs distclean zip clean-all
 
 .DEFAULT_GOAL := all
 
@@ -18,6 +18,7 @@ help:
 	  '  help          Show this help message' \
 	  '  all           Build the C executable (default)' \
 		'  test          Run tests' \
+		'  graph				 Measure CPU time of algorithms' \
 	  '  clean         Remove the executables' \
 	  '  format-check  Check C source and header formatting' \
 	  '  format        Format C sources and headers in place' \
@@ -26,12 +27,6 @@ help:
 		'  distclean     Remove PDF documentation' \
 	  '  zip           Clean generated files and create a ZIP archive' \
 	  '  clean-all     Remove the executable, LaTeX auxiliary files, PDF and ZIP' \
-	  '' \
-	  'Examples:' \
-	  '  make' \
-	  '  make all CC=clang TARGET=my-program' \
-	  '  make format-check' \
-	  '  make zip ZIP_TARGET=project.zip'
 
 # ===================================================================
 # ========================== C COMPILATION ==========================
@@ -44,7 +39,7 @@ DEBUG_FLAGS = $(BASE_CFLAGS) -Werror -g -O0
 SRC_PATH = src
 SRC_FILES = $(wildcard $(SRC_PATH)/*.c)
 HEADER_FILES = $(wildcard $(SRC_PATH)/*.h)
-TARGET = target
+TARGET = minimum-platforms
 
 # Compiles the target binary
 all: $(TARGET)
@@ -65,6 +60,13 @@ TEST_FLAGS ?=
 test: $(MODULE_FILES) $(TEST_FILES) $(HEADER_FILES) Makefile
 	$(CC) $(BASE_CFLAGS) -I$(SRC_PATH) $(MODULE_FILES) $(TEST_FILES) -o $(TEST_TARGET)
 	./$(TEST_TARGET) $(TEST_FLAGS)
+
+OUTPUT_FOLDER = output
+
+graph:
+	mkdir -p $(OUTPUT_FOLDER)
+	make all
+	./$(TARGET)
 
 clean:
 	rm -f $(TARGET) $(TEST_TARGET)
@@ -128,4 +130,4 @@ zip:
 # ===================================================================
 
 clean-all: clean clean-docs distclean
-	rm -f $(ZIP_TARGET)
+	rm -rf $(ZIP_TARGET) $(OUTPUT_FOLDER)

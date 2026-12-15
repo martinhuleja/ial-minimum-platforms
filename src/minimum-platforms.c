@@ -59,4 +59,33 @@ void generate_trains_data(Trains *trains) {
   }
 } // generate_trains_data()
 
+int measure_and_log_time(const Solver *solver, Trains *trains) {
+  clock_t start = clock();
+  unsigned platforms_needed = solver->function(trains);
+  clock_t end = clock();
+
+  if (platforms_needed == 0) {
+    fprintf(stderr, "%s failure for %u trains.\n", solver->name, trains->count);
+    return EXIT_FAILURE;
+  }
+
+  double cpu_seconds = (double)(end - start) / CLOCKS_PER_SEC;
+
+  FILE *output = fopen(solver->output_path, "a");
+  if (output == NULL) {
+    fprintf(stderr, "Couldn't open file %s.\n", solver->output_path);
+    return EXIT_FAILURE;
+  }
+
+  // In case output file is empty, insert header
+  if (fseek(output, 0, SEEK_END) == 0 && ftell(output) == 0) {
+    fprintf(output, "count,cpu_seconds\n");
+  }
+
+  fprintf(output, "%u,%.6f\n", trains->count, cpu_seconds);
+  fclose(output);
+
+  return EXIT_SUCCESS;
+} // measure_and_log_time()
+
 /* End of file minimum-platforms.c */

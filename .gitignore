@@ -8,6 +8,10 @@
 # https://github.com/github/gitignore/commits/main/C.gitignore
 # https://github.com/github/gitignore/commits/main/TeX.gitignore
 
+output/
+minimum-platforms
+run-tests
+
 # ===================================================================
 # ================================ C ================================
 # ===================================================================

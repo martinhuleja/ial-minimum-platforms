@@ -13,6 +13,14 @@ typedef struct {
   unsigned count;
 } Trains;
 
+typedef unsigned (*solver_fn)(Trains *trains);
+
+typedef struct {
+  char *name;
+  solver_fn function;
+  const char *output_path;
+} Solver;
+
 /**
  * @brief  Allocates memory for struct Train, array arrival and departure
  * @return Allocated struct Trains
@@ -30,6 +38,14 @@ void free_trains(Trains *trains);
  * @param trains Initialized struct Trains for trains data
  */
 void generate_trains_data(Trains *trains);
+
+/**
+ * @brief Measures CPU time spend by SOLVER and logs it to output file
+ *
+ * @param solver Details about solver function to use
+ * @param trains Details about trains
+ */
+int measure_and_log_time(const Solver *solver, Trains *trains);
 
 #endif // MINIMUM_PLATFORMS_H
 
