@@ -5,9 +5,30 @@
  */
 
 #include "minimum-platforms.h"
+#include <errno.h>
+#include <limits.h>
 #include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
 #include <time.h>
+
+int convert_string_to_int(char *input) {
+  if (input == NULL || *input == '\0') {
+    return -1;
+  }
+
+  char *endptr = NULL;
+  errno = 0;
+  long val = strtol(input, &endptr, 10);
+
+  if (endptr == input || *endptr != '\0' || errno == ERANGE || val < INT_MIN || val > INT_MAX || val <= 0) {
+    fprintf(stderr, "Invalid input. Use './minimum-platforms' for 1 repetetion or "
+                    "'./minimum-platforms N' for N repetetion in measurement.\n");
+    return -1;
+  }
+
+  return (int)val;
+}
 
 Trains *trains_init(unsigned count) {
   if (count <= 0) {
@@ -59,18 +80,28 @@ void generate_trains_data(Trains *trains) {
   }
 } // generate_trains_data()
 
-int measure_and_log_time(const Solver *solver, Trains *trains, unsigned *platforms_needed_out) {
-  clock_t start = clock();
-  unsigned platforms_needed = solver->function(trains);
-  clock_t end = clock();
-  *platforms_needed_out = platforms_needed;
+int measure_and_log_time(const Solver *solver, Trains *trains, int repetitions, unsigned *platforms_needed_out) {
+  int arrival_copy[trains->count];
+  int departure_copy[trains->count];
+  memcpy(arrival_copy, trains->arrival, trains->count * sizeof(int));
+  memcpy(departure_copy, trains->departure, trains->count * sizeof(int));
 
-  if (platforms_needed == 0) {
-    fprintf(stderr, "%s failure for %u trains.\n", solver->name, trains->count);
-    return EXIT_FAILURE;
+  double cpu_seconds;
+  for (int i = 0; i < repetitions; i++) {
+    clock_t start = clock();
+    unsigned platforms_needed = solver->function(trains);
+    clock_t end = clock();
+    *platforms_needed_out = platforms_needed;
+
+    if (platforms_needed == 0) {
+      fprintf(stderr, "%s failure for %u trains.\n", solver->name, trains->count);
+      return EXIT_FAILURE;
+    }
+
+    cpu_seconds = (double)(end - start) / CLOCKS_PER_SEC;
+    memcpy(trains->arrival, arrival_copy, trains->count * sizeof(int));
+    memcpy(trains->departure, departure_copy, trains->count * sizeof(int));
   }
-
-  double cpu_seconds = (double)(end - start) / CLOCKS_PER_SEC;
 
   FILE *output = fopen(solver->output_path, "a");
   if (output == NULL) {

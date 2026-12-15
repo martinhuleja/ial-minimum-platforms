@@ -12,7 +12,15 @@
 #include "optimized-solution.h"
 #include <stdlib.h>
 
-int main() {
+int main(int argc, char **argv) {
+  int repetitions = 1;
+  if (argc == 2) {
+    repetitions = convert_string_to_int(argv[1]);
+    if (repetitions == -1) {
+      return EXIT_FAILURE;
+    }
+  }
+
   const Solver brute_force = {"Brute force solution", brute_force_solution, "output/brute-force-solution.csv"};
   const Solver optimized = {"Optimized solution", optimized_solution, "output/optimized-solution.csv"};
 
@@ -30,9 +38,9 @@ int main() {
   for (unsigned i = 0; i < cases_count; i++) {
     trains->count = trains_count[i];
 
-    int result = measure_and_log_time(&brute_force, trains, &platforms_needed_out);
+    int result = measure_and_log_time(&brute_force, trains, repetitions, &platforms_needed_out);
     if (result != EXIT_FAILURE) {
-      result = measure_and_log_time(&optimized, trains, &platforms_needed_out);
+      result = measure_and_log_time(&optimized, trains, repetitions, &platforms_needed_out);
     }
 
     if (result == EXIT_FAILURE) {

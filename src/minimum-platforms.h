@@ -22,6 +22,14 @@ typedef struct {
 } Solver;
 
 /**
+ * @brief Convert string to integer
+ *
+ * @param input String to convert
+ * @returns Converted integer
+ */
+int convert_string_to_int(char *input);
+
+/**
  * @brief  Allocates memory for struct Train, array arrival and departure
  * @return Allocated struct Trains
  */
@@ -44,8 +52,11 @@ void generate_trains_data(Trains *trains);
  *
  * @param solver Details about solver function to use
  * @param trains Details about trains
+ * @param repetetions Number of measurement repetetions
+ * @param platforms_needed_out Number of necessarily platforms
+ * @return 0 on success, 1 on failure
  */
-int measure_and_log_time(const Solver *solver, Trains *trains, unsigned *platforms_needed_out);
+int measure_and_log_time(const Solver *solver, Trains *trains, int repetetions, unsigned *platforms_needed_out);
 
 #endif // MINIMUM_PLATFORMS_H
 
