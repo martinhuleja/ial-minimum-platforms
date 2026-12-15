@@ -59,10 +59,11 @@ void generate_trains_data(Trains *trains) {
   }
 } // generate_trains_data()
 
-int measure_and_log_time(const Solver *solver, Trains *trains) {
+int measure_and_log_time(const Solver *solver, Trains *trains, unsigned *platforms_needed_out) {
   clock_t start = clock();
   unsigned platforms_needed = solver->function(trains);
   clock_t end = clock();
+  *platforms_needed_out = platforms_needed;
 
   if (platforms_needed == 0) {
     fprintf(stderr, "%s failure for %u trains.\n", solver->name, trains->count);

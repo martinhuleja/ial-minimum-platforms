@@ -45,7 +45,7 @@ void generate_trains_data(Trains *trains);
  * @param solver Details about solver function to use
  * @param trains Details about trains
  */
-int measure_and_log_time(const Solver *solver, Trains *trains);
+int measure_and_log_time(const Solver *solver, Trains *trains, unsigned *platforms_needed_out);
 
 #endif // MINIMUM_PLATFORMS_H
 

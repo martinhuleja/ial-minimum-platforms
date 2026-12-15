@@ -25,10 +25,11 @@ int main() {
   generate_trains_data(trains);
 
   int exit_code = EXIT_SUCCESS;
+  unsigned platforms_needed_out = 0;
   for (unsigned i = 0; i < cases_count; i++) {
     trains->count = trains_count[i];
 
-    int result = measure_and_log_time(&brute_force, trains);
+    int result = measure_and_log_time(&brute_force, trains, &platforms_needed_out);
     if (result == EXIT_FAILURE) {
       exit_code = EXIT_FAILURE;
       break;

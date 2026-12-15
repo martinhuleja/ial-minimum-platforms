@@ -52,16 +52,21 @@ debug: $(SRC_FILES) $(HEADER_FILES) Makefile
 
 # ----- TESTS -----
 TEST_PATH = tests
-TEST_FILES = $(wildcard $(TEST_PATH)/*.c)
 MODULE_FILES = $(filter-out $(SRC_PATH)/main.c, $(SRC_FILES))
 TEST_TARGET = run-tests
 TEST_FLAGS ?=
 
-test: $(MODULE_FILES) $(TEST_FILES) $(HEADER_FILES) Makefile
-	$(CC) $(BASE_CFLAGS) -I$(SRC_PATH) $(MODULE_FILES) $(TEST_FILES) -o $(TEST_TARGET)
+test: $(MODULE_FILES) tests/correctness-tests.c $(HEADER_FILES) Makefile
+	$(CC) $(BASE_CFLAGS) -I$(SRC_PATH) $(MODULE_FILES) tests/correctness-tests.c -o $(TEST_TARGET)
 	./$(TEST_TARGET) $(TEST_FLAGS)
 
+TEST_CASES_TARGET = test-cases
 OUTPUT_FOLDER = output
+
+test-cases: $(MODULE_FILES) tests/generate-test-cases.c $(HEADER_FILES) Makefile
+	$(CC) $(BASE_CFLAGS) -I$(SRC_PATH) $(MODULE_FILES) tests/generate-test-cases.c -o $(TEST_CASES_TARGET)
+	mkdir -p $(OUTPUT_FOLDER)
+	./$(TEST_CASES_TARGET)
 
 graph:
 	mkdir -p $(OUTPUT_FOLDER)
@@ -69,7 +74,7 @@ graph:
 	./$(TARGET)
 
 clean:
-	rm -f $(TARGET) $(TEST_TARGET)
+	rm -f $(TARGET) $(TEST_TARGET) $(TEST_CASES_TARGET)
 
 # ===================================================================
 # ========================== CLANG FORMAT ===========================
