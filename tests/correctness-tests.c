@@ -8,18 +8,15 @@
 
 #include "brute-force-solution.h"
 #include "optimalized-solution.h"
+#include "minimum-platforms.h"
 #include <stdbool.h>
 #include <stdio.h>
 #include <string.h>
 
-typedef int (*solver_fn)(int *arrival, int *departure, int arr_len);
-
 typedef struct {
   char *name;
-  int *arrival;
-  int *departure;
-  int len;
-  int expected;
+  Trains trains;
+  unsigned expected;
 } TestCase;
 
 /**
@@ -59,13 +56,15 @@ void run_suite(const char *suite_name, solver_fn solver, const TestCase *cases, 
     const TestCase *test_case = &cases[i];
 
     // Copy arrivals and departures in case of sorting
-    int arrival_buffer[test_case->len];
-    int departure_buffer[test_case->len];
-    memcpy(arrival_buffer, test_case->arrival, test_case->len * sizeof(int));
-    memcpy(departure_buffer, test_case->departure, test_case->len * sizeof(int));
+    int arrival_buffer[test_case->trains.count];
+    int departure_buffer[test_case->trains.count];
+    memcpy(arrival_buffer, test_case->trains.arrival, test_case->trains.count * sizeof(int));
+    memcpy(departure_buffer, test_case->trains.departure, test_case->trains.count * sizeof(int));
+
+    Trains work_trains = {arrival_buffer, departure_buffer, test_case->trains.count};
 
     // Execute testing and compare with expected value
-    int actual_value = solver(arrival_buffer, departure_buffer, test_case->len);
+    unsigned actual_value = solver(&work_trains);
     bool test_case_passed = actual_value == test_case->expected;
 
     char *result;
@@ -80,8 +79,8 @@ void run_suite(const char *suite_name, solver_fn solver, const TestCase *cases, 
     // Print details of test case
     if (!test_case_passed || detailed) {
       printf("[%s] %s: expected = %d, actual = %d\n", result, test_case->name, test_case->expected, actual_value);
-      print_int_array("arrival:  ", test_case->arrival, test_case->len);
-      print_int_array("departure:", test_case->departure, test_case->len);
+      print_int_array("arrival:  ", test_case->trains.arrival, test_case->trains.count);
+      print_int_array("departure:", test_case->trains.departure, test_case->trains.count);
     }
   } // for
 
@@ -100,15 +99,15 @@ int main(int argc, char **argv) {
 
   // Set up test casess
   const TestCase tests[] = {
-      {"sorted_disjoint", (int[]){900, 1030}, (int[]){930, 1100}, 2, 1},
-      {"unsorted_disjoint", (int[]){1030, 900}, (int[]){1100, 930}, 2, 1},
-      {"sorted_touching", (int[]){900, 930}, (int[]){930, 1000}, 2, 2},
-      {"unsorted_touching", (int[]){930, 900}, (int[]){1000, 930}, 2, 2},
-      {"example_6_trains", (int[]){900, 940, 950, 1100, 1500, 1800}, (int[]){910, 1200, 1120, 1130, 1900, 2000}, 6, 3},
-      {"example_3_disjoint", (int[]){900, 1235, 1100}, (int[]){1000, 1240, 1200}, 3, 1},
-      {"example_3_overlap", (int[]){1000, 935, 1100}, (int[]){1200, 1240, 1130}, 3, 3},
-      {"multiple_trains", (int[]){900, 930, 915, 1115, 1045, 1030}, (int[]){1030, 1115, 1000, 1200, 1130, 1115}, 6, 4},
-  };
+      {"sorted_disjoint", {(int[]){900, 1030}, (int[]){930, 1100}, 2}, 1},
+      {"unsorted_disjoint", {(int[]){1030, 900}, (int[]){1100, 930}, 2}, 1},
+      {"sorted_touching", {(int[]){900, 930}, (int[]){930, 1000}, 2}, 2},
+      {"unsorted_touching", {(int[]){930, 900}, (int[]){1000, 930}, 2}, 2},
+      {"example_6_trains", {(int[]){900, 940, 950, 1100, 1500, 1800}, (int[]){910, 1200, 1120, 1130, 1900, 2000}, 6}, 3},
+      {"example_3_disjoint", {(int[]){900, 1235, 1100}, (int[]){1000, 1240, 1200}, 3}, 1},
+      {"example_3_overlap", {(int[]){1000, 935, 1100}, (int[]){1200, 1240, 1130}, 3}, 3},
+      {"multiple_trains", {(int[]){900, 930, 915, 1115, 1045, 1030}, (int[]){1030, 1115, 1000, 1200, 1130, 1115}, 6}, 4},
+    };
   unsigned count = sizeof(tests) / sizeof(TestCase);
 
   // Exucute testing
