@@ -6,8 +6,23 @@
 \usepackage[left=2cm, text={17cm, 24cm}, top=3cm]{geometry}
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
+\usepackage[czech]{babel}
+\usepackage{indentfirst}
 \usepackage[unicode, hidelinks, bookmarksopen]{hyperref}
 
 \begin{document}
-  Documentation
+  \begin{center}
+    {\sc \huge Technická zpráva} \\
+    \medskip
+    {\large Martin Huleja (xhulejm00, 282792)}
+  \end{center}
+
+  \section{Popis řešeného problému}
+  \label{sec:problem-description}
+
+  Pro řešení úkolu jsem vybral Minimum Platforms Problem
+  z~\texttt{\href{https://www.geeksforgeeks.org/problems/minimum-platforms-1587115620/1}{www.geeksforgeeks.org}}.
+  Cílem řešeného problému je určit minimální potřebný počet nástupišť vlakového nádraží na základě daných časů příjezdů
+  (\texttt{arr[]}) a odjezdů (\texttt{dep[]}) vlaků tak, aby žádný vlak nemusel čekat. Pokud přijede jeden vlak předtím
+  nebo ve chvíli odjezdu druhého, je potřeba použít další nástupiště.
 \end{document}
