@@ -39,11 +39,11 @@ def plot_graph(brute_force_csv, optimized_csv, output_path):
 
     fig, ax = plt.subplots(figsize=(8, 4.8))
 
-    ax.plot(bf_counts, bf_times, label="Brute force O(n²)", color="#D94E4E", linewidth=2.2, marker="o", markersize=5)
-    ax.plot(opt_counts, opt_times, label="Optimized O(n log n)", color="#2563EB", linewidth=2.2, marker="o", markersize=5)
+    ax.plot(bf_counts, bf_times, label="Naivní řešení O(n²)", color="#D94E4E", linewidth=2.2, marker="o", markersize=5)
+    ax.plot(opt_counts, opt_times, label="Optimalizované řešení O(n log n)", color="#2563EB", linewidth=2.2, marker="o", markersize=5)
 
-    ax.set_xlabel("Number of trains (n)", fontsize=11)
-    ax.set_ylabel("CPU time [s]", fontsize=11)
+    ax.set_xlabel("Počet vlaků (n)", fontsize=11)
+    ax.set_ylabel("Čas vykonávání algoritmu [s]", fontsize=11)
 
     ax.grid(True, linestyle="--", alpha=0.4)
     ax.spines["top"].set_visible(False)
