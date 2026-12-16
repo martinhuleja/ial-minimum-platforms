@@ -13,7 +13,6 @@
 #include <stdbool.h>
 #include <stdio.h>
 #include <stdlib.h>
-#include <string.h>
 
 int main(int argc, char **argv) {
   bool sorted = false;
@@ -44,6 +43,9 @@ int main(int argc, char **argv) {
 
   int exit_code = EXIT_SUCCESS;
   unsigned platforms_needed_out = 0;
+  remove(brute_force.output_path);
+  remove(optimized.output_path);
+
   for (unsigned i = 0; i < cases_count; i++) {
     trains->count = trains_count[i];
 

@@ -71,10 +71,9 @@ test-cases: $(MODULE_FILES) tests/generate-test-cases.c $(HEADER_FILES) Makefile
 
 graphs:
 	make all
-	rm -rf $(OUTPUT_FOLDER)
-	mkdir -p $(OUTPUT_FOLDER)
-	./$(TARGET) $(TARGET_FLAGS)
-	./$(TARGET) $(TARGET_FLAGS) --sorted
+	python3 -c "import os; os.makedirs('$(OUTPUT_FOLDER)', exist_ok=True)"
+	python3 -c "import os, subprocess; subprocess.run([os.path.join('.', '$(TARGET)'), *'$(TARGET_FLAGS)'.split()], check=True)"
+	python3 -c "import os, subprocess; subprocess.run([os.path.join('.', '$(TARGET)'), *'$(TARGET_FLAGS)'.split(), '--sorted'], check=True)"
 	python3 src/plot-graphs.py
 
 clean:
