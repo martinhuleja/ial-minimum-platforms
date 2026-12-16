@@ -32,7 +32,7 @@ int main(int argc, char **argv) {
       .output_path = sorted ? "output/optimized-sorted.csv" : "output/optimized-random.csv",
   };
 
-  const unsigned trains_count[] = {500, 1000, 2500, 5000, 10000, 20000, 30000, 40000, 50000, 100000};
+  const unsigned trains_count[] = {500, 1000, 2500, 5000, 10000, 20000, 30000, 40000, 50000, 60000, 80000, 100000};
   const unsigned cases_count = sizeof(trains_count) / sizeof(trains_count[0]);
 
   Trains *trains = trains_init(trains_count[cases_count - 1]);
