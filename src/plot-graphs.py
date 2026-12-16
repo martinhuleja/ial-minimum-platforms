@@ -28,7 +28,7 @@ def load_csv(path):
     return counts, times
 
 
-def plot_graph(brute_force_csv, optimized_csv, title, output_path):
+def plot_graph(brute_force_csv, optimized_csv, output_path):
     """Plots brute-force vs. optimized execution times and saves the graph."""
     if not os.path.exists(brute_force_csv) or not os.path.exists(optimized_csv):
         print(f"Skipping {output_path}: missing input CSV files.")
@@ -42,7 +42,6 @@ def plot_graph(brute_force_csv, optimized_csv, title, output_path):
     ax.plot(bf_counts, bf_times, label="Brute force O(n²)", color="#D94E4E", linewidth=2.2, marker="o", markersize=5)
     ax.plot(opt_counts, opt_times, label="Optimized O(n log n)", color="#2563EB", linewidth=2.2, marker="o", markersize=5)
 
-    ax.set_title(title, fontsize=13, fontweight="bold", pad=12)
     ax.set_xlabel("Number of trains (n)", fontsize=11)
     ax.set_ylabel("CPU time [s]", fontsize=11)
 
@@ -54,21 +53,18 @@ def plot_graph(brute_force_csv, optimized_csv, title, output_path):
     fig.tight_layout()
     fig.savefig(output_path, dpi=300)
     plt.close(fig)
-    print(f"Saved {output_path}")
 
 
 def main():
     plot_graph(
         "output/brute-force-random.csv",
         "output/optimized-random.csv",
-        "Minimum Platforms – Random Data",
-        "output/graph-random.png",
+        "output/graph-random.pdf",
     )
     plot_graph(
         "output/brute-force-sorted.csv",
         "output/optimized-sorted.csv",
-        "Minimum Platforms – Sorted Data",
-        "output/graph-sorted.png",
+        "output/graph-sorted.pdf",
     )
 
 
