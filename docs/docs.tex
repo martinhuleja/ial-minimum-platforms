@@ -8,6 +8,8 @@
 \usepackage[utf8]{inputenc}
 \usepackage[czech]{babel}
 \usepackage{indentfirst}
+\usepackage{float}
+\usepackage{graphicx}
 \usepackage[unicode, hidelinks, bookmarksopen]{hyperref}
 
 \begin{document}
@@ -25,4 +27,41 @@
   Cílem řešeného problému je určit minimální potřebný počet nástupišť vlakového nádraží na základě daných časů příjezdů
   (\texttt{arr[]}) a odjezdů (\texttt{dep[]}) vlaků tak, aby žádný vlak nemusel čekat. Pokud přijede jeden vlak předtím
   nebo ve chvíli odjezdu druhého, je potřeba použít další nástupiště.
+
+  \section{Princip řešení}
+  \label{sec:solution}
+
+  \noindent Problém jsem řešil naivním a optimalizovaným algoritmem.
+
+  \subsection{Naivní řešení hrubou silou}
+  \label{subsec:brute-force-solution}
+
+  V případě naivního řešení jsem pro každý vlak počítal, kolik vlaků v době jeho příjezdu stojí na nádraží, tedy kolik
+  je potřeba nástupišť. Zjištěný počet nástupišť porovnávám s největším zjištěným počtem potřebných nástupišť a ukládám
+  do určené proměnné, jejíž hodnotu algoritmus vrací.
+
+  Vzhledem k porovnávání každého vlaku s každým (pomocí vnořených cyklů) je časová náročnost algoritmu kvadratická
+  ($O(n \times n) = O(n^2)$). Algoritmus řeší problém bez změny původních polí \texttt{arr[]} a \texttt{dep[]}, proto
+  je jeho paměťová složitost $O(1)$.
+
+  \subsection{Optimalizované řešení}
+  \label{subsec:optimized-solution}
+
+  Při implementaci optimalizovaného řešení jsem využil algoritmus Quick Sort pro seřazení vstupních polí vzestupně.
+  Algoritmus Quick Sort jsem implementoval s využitím procedury partition, která rozdělí pole na dvě části. Při výpočtu
+  pseudomediánu vybírám medián ze tří prvků (prvku na nejnižším indexu, nejvyšším indexu a prvku uprostřed daného
+  pole), což mi umožňuje určit pseudomedián přesněji.
+
+  Po seřazení pole lineárně procházím a počítám potřebný počet nástupišť. Když vlak přijede, zvýší se počet potřebných
+  nástupišť. Jakmile odjede, počet nástupišť se sníží. Po určení, zda se má počet nástupišť zvýšit nebo snížit, se
+  zvýší index daného pole o 1. Zároveň s každým zvýšením potřebných nástupišť porovnávám, zda tento počet nepřekročil
+  dosavadní počet potřebných nástupišť, případně jej zvýším. Algoritmus opakuji, dokud nedojdu na poslední prvek pole
+  příjezdů (\texttt{arr[]}), jelikož zbývající časy odjezdů budou počet nástupišť pouze snižovat.
+
+  Algoritmus Quick Sort při řazení rekurzivně dělí dané pole na dvě podmnožiny, tudíž je jeho časová složitost
+  linearitmická ($O(n \ \log_2 \, n)$). Samotný průchod seřazeným polem má časovou složitost lineární ($O(n)$). Celková
+  časová složitost optimalizovaného řešení je $O(n \ \log_2 \, n \, + \, n \, + \, n) = O(n\ \log_2\,n)$.
+
+  Vzhledem k rekurzivní definici Quick Sort a zabrané paměti na zásobníku je paměťová složitost $O(n)$ v nejhorším
+  a $O(\log\, n)$ v průměrném případě.
 \end{document}
