@@ -8,6 +8,8 @@
 \usepackage[utf8]{inputenc}
 \usepackage[czech]{babel}
 \usepackage{indentfirst}
+\usepackage{float}
+\usepackage{graphicx}
 \usepackage[unicode, hidelinks, bookmarksopen]{hyperref}
 
 \begin{document}
@@ -98,4 +100,63 @@
 
   K běhu programu i testování jsem použil jazyk C kompilovaný pomocí GCC s optimalizací \texttt{-02}. Pro vykreslení
   grafu jsem použil jednoduchý skript napsaný v Python3.
+
+  \section{Měření výkonnosti algoritmů}
+  \label{sec:measuring-algorithms}
+
+  Algoritmy jsem testoval na náhodně generovaných datech na 12 různých vstupech o velikostech $n \in \{ 500; 1~000;
+  2~500; 5~000; 10~000; 20~000; 30~000; 40~000; 50~000; 60~000; 80~000; 100~000 \}$.
+
+  \subsection{Měření s náhodnými daty}
+  \label{subsec:measuring-random}
+
+  Při měření výkonnosti algoritmů s náhodnými daty, jehož výsledky jsou vidět z grafu na Obrázku~\ref{fig:graph-random},
+  se perfektně vykreslila křivka naivního řešení s časovou složitostí $O(n^2)$, zatímco optimalizované řešení se po
+  celou dobu drží poblíž nuly a postupně roste z $0,023 \, \textnormal{ms}$ pro vstup o velikosti $n = 500$ až po
+  $8,469 \, \textnormal{ms}$ pro $n = 100~000$, což ukazuje, že optimalizovaný algoritmus je velmi efektivní.
+
+  Z naměřených dat je zároveň vidět, že i když postupuje optimalizovaný algoritmus velmi rychle, vykazuje známky
+  linearitmické časové složitosti, což přesně odpovídá teoretické časové složitosti určené
+  v~Sekci~\ref{subsec:optimized-solution}.
+
+  \begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{graphs/graph-random.pdf}
+    \caption{Porovnání doby vykonávání algoritmů s náhodnými daty}
+    \label{fig:graph-random}
+  \end{figure}
+
+  Z grafu na Obrázku~\ref{fig:graph-random} ani naměřených časů výkonnosti nelze určit bod zlomu, od kterého by bylo
+  optimalizované řešení výhodnější. Pro velmi malé vstupy je měření pod rozlišovací schopností měřicí funkce
+  \texttt{clock\_t clock()}. Vzhledem k použitému řazení, které je velmi rychlé i pro velké vstupy a řazení probíhá
+  na místě původního pole (bez nutnosti dynamicky alokovat paměť) je výhodné použít optimalizované řešení prakticky
+  ve všech případech.
+
+  \subsection{Měření se seřazenými daty}
+  \label{subsec:measuring-sorted}
+
+  Při výběru specifického typu dat jsem vybral již seřazená data. Naivní i optimalizovaný algoritmus mají se seřazenými
+  daty stejný průběh jako s neseřazenými. Zajímavé jsou naměřené časy, které jsou pro $n = 100~000$ v případě
+  optimalizovaného algoritmu $\approx 3,6 \times$ a v případě naivního algoritmu dokonce $\approx 7,5 \times$ rychlejší.
+
+  Velké zrychlení naivního algoritmu je způsobeno především zkratovým vyhodnocováním podmínky v implementaci jeho
+  řešení a větší úspěšností prediktoru skoků v procesoru díky předpokládatelnému výsledku podmínky.
+
+  Zrychlení optimalizovaného řešení probíhá přímo v algoritmu Quick Sort, který projde vstupní pole s minimálním
+  množstvím výměn (bez přesunů prvků mezi polovinami pole). Navíc je vypočtený pseudomedián zároveň skutečným mediánem,
+  což pomůže výraznému zrychlení celého řazení a dojde k větší úspěšnosti prediktoru skoků v metodě \texttt{partition}.
+
+  \begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{graphs/graph-sorted.pdf}
+    \caption{Porovnání doby vykonávání algoritmů se seřazenými daty}
+    \label{fig:graph-sorted}
+  \end{figure}
+
+  \section*{Zdroje}
+  \label{sec:sources}
+
+  \noindent Zadání problému: \texttt{\href{https://www.geeksforgeeks.org/problems/minimum-platforms-1587115620/1}
+    {https://www.geeksforgeeks.org/problems/minimum-platforms-1587115620/1}} \\
+  \href{https://www.fit.vut.cz/study/course/IAL/.cs}{Přednášky z předmětu IAL}
 \end{document}
