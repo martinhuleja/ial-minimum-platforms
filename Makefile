@@ -99,7 +99,7 @@ format:
 # ======================== LATEX COMPILATION ========================
 # ===================================================================
 
-TEX_NAME = docs
+TEX_NAME = technicka-zprava
 TEX_FILE = $(TEX_NAME).tex
 TEX_PATH = docs
 TEX_TARGET = $(TEX_NAME).pdf
