@@ -2,7 +2,7 @@
 # Author:  Martin Huleja (xhulejm00), FIT VUT
 # Project: IAL - Minimum Platforms Problem
 
-.PHONY: help all debug test graph clean format-check format docs clean-docs distclean zip clean-all
+.PHONY: help all debug test graphs clean format-check format docs clean-docs distclean zip clean-all
 
 .DEFAULT_GOAL := all
 
@@ -69,12 +69,13 @@ test-cases: $(MODULE_FILES) tests/generate-test-cases.c $(HEADER_FILES) Makefile
 	mkdir -p $(OUTPUT_FOLDER)
 	./$(TEST_CASES_TARGET)
 
-graph:
+graphs:
 	make all
 	rm -rf $(OUTPUT_FOLDER)
 	mkdir -p $(OUTPUT_FOLDER)
 	./$(TARGET) $(TARGET_FLAGS)
 	./$(TARGET) $(TARGET_FLAGS) --sorted
+	python3 src/plot-graphs.py
 
 clean:
 	rm -f $(TARGET) $(TEST_TARGET) $(TEST_CASES_TARGET)
