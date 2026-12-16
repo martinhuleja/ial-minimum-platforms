@@ -8,8 +8,6 @@
 \usepackage[utf8]{inputenc}
 \usepackage[czech]{babel}
 \usepackage{indentfirst}
-\usepackage{float}
-\usepackage{graphicx}
 \usepackage[unicode, hidelinks, bookmarksopen]{hyperref}
 
 \begin{document}
@@ -64,4 +62,40 @@
 
   Vzhledem k rekurzivní definici Quick Sort a zabrané paměti na zásobníku je paměťová složitost $O(n)$ v nejhorším
   a $O(\log\, n)$ v průměrném případě.
+
+  \section{Testování implementace}
+  \label{sec:testing}
+
+  \noindent Při spuštění program vygeneruje testovací data a měří čas implementovaných algoritmů.
+
+  \subsection{Generování testovacích dat}
+  \label{subsec:test-data-generation}
+
+  Program na začátku vygeneruje časy příjezdů a odjezdů vlaků s využitím funkce \texttt{int rand()}, jejíž výsledky
+  převede na $\langle 0; 1439 \rangle$, tak, že platí: $0 \, \leq \, \texttt{arr[i]} \, \leq \, \texttt{dep[i]} \, \leq
+  1439 \ \wedge \ \texttt{dep[i]} - \texttt{arr[i]} \, \leq \, 60$.
+
+  Časy následně převede na formát \texttt{HHMM}, kde \texttt{HH} označuje hodiny ($0, 1, ..., 23$) a \texttt{MM} minuty
+  ($0, 1, ..., 59$).
+
+  \subsection{Princip měření}
+  \label{subsec:measurement}
+
+  Program vždy na základě testovaného počtu vlaků vytvoří lokální kopii polí příjezdů a odjezdů, která se po provedení
+  algoritmu překopírují do původních polí, aby řazení v~optimalizovaném řešení nedegradovalo naměřené časy při
+  opakovaném měření nebo pro větší počty vlaků.
+
+  Pro měření časů vykonávání algoritmů jsem oba spustil $10 \times$ se stejnými vstupními daty a z naměřených hodnot
+  vypočítal medián. Měření jsem taktéž provedl s již seřazenými daty.
+
+  \subsection{Testovací prostředí}
+  \label{subsec:enviroment}
+
+  Testování jsem provedl na notebooku s procesorem Intel Core i7-1260P a 16.0 GiB operační paměti na operačním systému
+  Fedora 44 Workstation. Naměřené hodnoty v grafech na Obrázku~\ref{fig:graph-random} a Obrázku~\ref{fig:graph-sorted}
+  byly změřeny s minimálním zatížením operační paměti a připojeným elektrickým zdrojem. Při testování na fakultním
+  serveru \texttt{merlin.fit.vut.cz} jsem naměřil podobné časy.
+
+  K běhu programu i testování jsem použil jazyk C kompilovaný pomocí GCC s optimalizací \texttt{-02}. Pro vykreslení
+  grafu jsem použil jednoduchý skript napsaný v Python3.
 \end{document}
