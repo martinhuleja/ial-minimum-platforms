@@ -16,7 +16,7 @@ K otestování funkcionality stačí použít příkaz **`make graphs`**, který
 - změřený čas vykonávání algoritmů zapíše do souborů output/*.csv
 - pomocí python scriptu vygeneruje grafy jako output/*.pdf
 
-Testování trvá zhruba minutu. Pro snížení času je možné snížit velikost vstupů v [main.c](src/main.c#L35) na řádku 35. \
+Testování trvá 1-2 minuty. Pro snížení času je možné snížit velikost vstupů v [main.c](src/main.c#L35) na řádku 35. \
 `make graphs` funguje nezávisle použitém operačním systému nebo shellu.
 
 ---
