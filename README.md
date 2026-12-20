@@ -1,24 +1,26 @@
 # Minimum Platforms Problem
 
-V této složce se nachází řešení Minimum Platforms Problem z [www.geeksforgeeks.org](https://www.geeksforgeeks.org/problems/minimum-platforms-1587115620/1).
+This repository contains a solution to the Minimum Platforms Problem from
+[www.geeksforgeeks.org](https://www.geeksforgeeks.org/problems/minimum-platforms-1587115620/1).
 
-## Závislosti
+## Dependencies
 
-**GNU Make, GCC, Python 3 (+ externí knihovna `matplotlib`)** a standardní knihovny jazyků C a Python. Závislosti odpovídají konfiguraci serveru `merlin.fit.vut.cz`.
+**GNU Make, GCC, Python 3 (+ external library `matplotlib`)** and the standard libraries of C and Python.
+The dependencies match the configuration of the `merlin.fit.vut.cz` server.
 
-## Testování funkcionality programu
+## Testing program functionality
 
-K otestování funkcionality stačí použít příkaz **`make graphs`**, který provede tyto kroky:
+To test the functionality, simply run the **`make graphs`** command, which performs the following steps:
 
-- zkompiluje program
-- vygeneruje testovací data použitá v algoritmech
-- provede měření vstupních dat nad naivním i optimalizovaných řešením s náhodnými i seřazenými testovacími daty
-- změřený čas vykonávání algoritmů zapíše do souborů output/*.csv
-- pomocí python scriptu vygeneruje grafy jako output/*.pdf
+- compiles the program
+- generates test data used in the algorithms
+- benchmarks the input data on both the naive and optimized solutions with both random and sorted test data
+- writes the measured execution time of the algorithms to output/*.csv files
+- uses a Python script to generate graphs as output/*.pdf
 
-Testování trvá 1-2 minuty. Pro snížení času je možné snížit velikost vstupů v [main.c](src/main.c#L35) na řádku 35. \
-`make graphs` funguje nezávisle použitém operačním systému nebo shellu.
+Testing takes 1-2 minutes. To reduce the time, you can decrease the input size in [main.c](src/main.c#L35) on line 35. \
+`make graphs` works regardless of the operating system or shell used.
 
 ---
 
-Zadání úlohy a podrobnosti k řešení a jsou popsány v [technické zprávě](technicka-zprava.pdf).
+The problem assignment and details of the solution are described in the [technical report](technicka-zprava.pdf).
